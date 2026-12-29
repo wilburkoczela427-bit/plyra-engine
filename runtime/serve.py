@@ -32,7 +32,7 @@ def mint(x):
 def ensure(ok):
  if not ok: raise ValueError()
 def remote(url,body=None):
- headers={'Accept':'application/json','User-Agent':'Plyra/1.5.1'}
+ headers={'Accept':'application/json','User-Agent':'Plyra/1.6.0'}
  if body: headers['Content-Type']='application/json'
  elif key: headers['x-api-key']=key
  with urlopen(Request(url,data=body,headers=headers),timeout=12) as r:

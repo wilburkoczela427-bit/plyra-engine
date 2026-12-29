@@ -2,7 +2,7 @@ name: Public release verification
 on:
   push:
     branches: [main]
-    tags: ['v1.5.*']
+    tags: ['v1.6.*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +32,8 @@ jobs:
           diff --strip-trailing-cr examples/reference.json /tmp/ref.json
           python3 verify.py > /tmp/verification.json
           python3 case.py
+          node benchmarks/tasks.js > /tmp/tasks.json
+          python3 kit.py "$GITHUB_SHA" /tmp/kit.zip
           python3 runtime/gateway_test.py
       - name: Verify public release on signed tag pushes
         run: |
@@ -40,6 +42,12 @@ jobs:
             git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" verify-tag FETCH_HEAD
             test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
             python3 verify_site.py
+            python3 - <<'PY'
+            import hashlib,json,urllib.request
+            from pathlib import Path
+            m=json.load(urllib.request.urlopen('https://plyra.fun/manifest.json',timeout=15))
+            assert hashlib.sha256(Path('/tmp/kit.zip').read_bytes()).hexdigest()==m['sha256']['plyra-reproduction-kit-1.6.0.zip']
+            PY
           else
             echo 'Offline branch checks. Online comparison runs on the release tag.'
           fi

@@ -1,3 +1,7 @@
+# 1.6.0
+
+Standalone replay kit with a deterministic ZIP, negative controls, comparison of nested transfers and recurring peers, signed release guide and a public reproduction record format. Tag CI checks the served kit against a fresh copy. The 1.5.1 GitHub release was added retrospectively using its original signed tag and original artifacts.
+
 # 1.5.1
 
 The 1.5.0 public check reported 18 pixels of horizontal overflow on four pages at 390 pixels. We restored 1.4.0, added explicit width constraints for the brand and research pages and now wait for styles and fonts before measuring. The original check did not distinguish a transient layout from a persistent one. The 1.5.0 tag remains for provenance.

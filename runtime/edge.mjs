@@ -39,7 +39,7 @@ async function handler(req,res){
  res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; connect-src 'self'"+(path==='/verify.html'?' https:':''))
  if(tls)res.setHeader('Strict-Transport-Security','max-age=86400')
  if(![origin.host,...(bind==='127.0.0.1'?['localhost:'+req.socket.localPort,'127.0.0.1:'+req.socket.localPort]:[])].includes(req.headers.host))return send(400)
- if(path==='/healthz')return send(200,JSON.stringify({version:'1.5.1',ok:true}))
+ if(path==='/healthz')return send(200,JSON.stringify({version:'1.6.0',ok:true}))
  const ready=path==='/readyz'
  if(!ready&&!path.startsWith('/api/')){
   if(!['GET','HEAD'].includes(req.method))return send(405)

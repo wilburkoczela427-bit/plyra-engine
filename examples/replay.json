@@ -1,0 +1,12 @@
+{
+  "transfer": {
+    "signature": "4KN9K9yz8PGUbxQ9GdXQvpAuNH5VuLhLHegsctTp2tZZ3t1kkchcSVzgZtpiBdSkgfrDTLCbgnH7QPt7EGR4p7G1",
+    "slot": 487059947,
+    "destination": "FJhrAQnLGt9hdShsECpWeWZayUwUL9k8v3ogPCPix3Xi",
+    "raw": "586662627343",
+    "decimals": 6,
+    "units": "586662.627343"
+  },
+  "failedSlot": 487427714,
+  "missing": {"jsonrpc":"2.0","id":1,"result":null}
+}

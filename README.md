@@ -1,4 +1,17 @@
-# Plyra Engine 1.5.1
+# Plyra Engine 1.6.0
+
+[Official site](https://plyra.fun/) · [X](https://x.com/Plyrafun) · [Signed release](https://github.com/wilburkoczela427-bit/plyra-engine/releases/tag/v1.6.0) · [Tag checks](https://github.com/wilburkoczela427-bit/plyra-engine/actions?query=branch%3Av1.6.0)
+
+**Which counterparties recur before you share a Solana address?** Inspect [nine transactions](https://plyra.fun/explorer.html#window) or check a single inner transfer without depending on the website.
+
+1. [Verify the signed manifest and kit](docs/Release.md). Extract the kit into an empty folder.
+2. Run `python3 verify.py --offline` inside the kit, or `python3 replay.py --offline` from this source tree.
+3. Expect slot 487059947, raw amount 586662627343, 31 reference records and three control outcomes. [Check another RPC](docs/Replay.md) or [report a disagreement](docs/Reproduction.md).
+
+Run `node benchmarks/tasks.js` to compare raw inner calls against the engine. Nine transfers yield two recurring peers in the fixed window. A full parsed scan also finds the same direct peers in the [benchmark](https://plyra.fun/compare.html). The paired human task is separate.
+
+Maintained by [wilburkoczela427-bit](https://github.com/wilburkoczela427-bit). [Scope, key and contact](https://plyra.fun/contact.html) · [Verification reports](https://plyra.fun/reproduce.html)
+
 
 [Evidence index](https://plyra.fun/proof.html) · [Release verification](docs/Release.md) · [Take part in Study 02](docs/Fieldwork.md)
 
