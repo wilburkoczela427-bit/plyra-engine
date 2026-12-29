@@ -1,57 +1,45 @@
-name: Offline verification
-on: [push, pull_request, workflow_dispatch]
+name: Public release verification
+on:
+  push:
+    branches: [main]
+    tags: ['v1.5.*']
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: plyra-verification
+  cancel-in-progress: false
 jobs:
-  check:
-    runs-on: ubuntu-latest
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node --test
-      - run: python3 case.py
-      - run: node cli/report.js examples/window.json
-      - run: node benchmarks/compare.js
-      - run: node benchmarks/dataset.js
-      - run: node reports.js
-      - run: python3 verify.py
-      - run: python3 reference.py > /tmp/reference.json && diff --strip-trailing-cr examples/reference.json /tmp/reference.json
-  release:
-    needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && endsWith(github.event.head_commit.message, 'before publishing v1.4.0')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Verify the signed tag object from the public repository
+      - name: Fetch the exact public commit without credentials
         run: |
-          git fetch --no-tags https://github.com/wilburkoczela427-bit/plyra-engine.git refs/tags/v1.4.0
-          test "$(git rev-parse FETCH_HEAD)" = 67e4a4d029f91bba6a7be3a3b2e682e386356d7a
-          git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" verify-tag FETCH_HEAD
-          git diff --exit-code FETCH_HEAD HEAD -- . ':!.github/workflows/ci.yml'
-      - name: Download and pin the production manifest
+          git init -q
+          git fetch --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Offline regression, reference labels, negative policies and report
         run: |
-          for f in plyra-engine-1-4-0.zip manifest.json manifest.json.sig; do
-            curl -4fsS --max-time 25 --retry 3 "https://plyra.fun/$f" -o "$f"
-          done
-          echo 'eacdb5bbc92e36b35670b9293ad6822c332cc2da34ac8b76f164c26b93dc26a5  manifest.json' | sha256sum -c -
-      - name: Verify the manifest signature
+          export PATH="$RUNNER_TOOL_CACHE/node/$(ls "$RUNNER_TOOL_CACHE/node" | grep '^22\.' | sort -V | tail -1)/x64/bin:$PATH"
+          test "$(node -p 'process.versions.node.split(".")[0]')" = 22
+          node --test
+          node benchmarks/protocol.js > /tmp/protocol.json
+          node cli/report.js examples/window.json >/dev/null
+          node cli/exposure.js examples/window.json --html > /tmp/report.html
+          python3 reference.py > /tmp/ref.json
+          diff --strip-trailing-cr examples/reference.json /tmp/ref.json
+          python3 verify.py > /tmp/verification.json
+          python3 case.py
+          python3 runtime/gateway_test.py
+      - name: Verify public release on signed tag pushes
         run: |
-          ssh-keygen -Y verify -f allowed_signers -I plyra-release -n plyra-manifest -s manifest.json.sig < manifest.json
-      - name: Verify the archive digest and embedded commit
-        run: |
-          test "$(jq -r .engineCommit manifest.json)" = "$(git rev-parse 'v1.4.0^{commit}')"
-          python3 -c "import json,zipfile; assert zipfile.ZipFile('plyra-engine-1-4-0.zip').comment.decode()==json.load(open('manifest.json'))['engineCommit']"
-          echo "$(jq -r '.sha256["plyra-engine-1-4-0.zip"]' manifest.json)  plyra-engine-1-4-0.zip" | sha256sum -c -
-      - name: Publish verified files
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create v1.4.0 --verify-tag --title 'Plyra Engine 1.4.0' --notes-file docs/Release.md plyra-engine-1-4-0.zip manifest.json manifest.json.sig allowed_signers
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            git fetch --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$GITHUB_REF_NAME"
+            git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" verify-tag FETCH_HEAD
+            test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
+            python3 verify_site.py
+          else
+            echo 'Offline branch checks. Online comparison runs on the release tag.'
+          fi

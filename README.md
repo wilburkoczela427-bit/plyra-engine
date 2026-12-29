@@ -1,6 +1,6 @@
-# Plyra Engine 1.4.0
+# Plyra Engine 1.5.0
 
-[Evidence index](https://plyra.fun/proof.html) · [Release verification](docs/Release.md) · [Take part in Study 01](docs/Fieldwork.md)
+[Evidence index](https://plyra.fun/proof.html) · [Release verification](docs/Release.md) · [Take part in Study 02](docs/Fieldwork.md)
 
 Run `python3 case.py` to trace a Token-2022 transfer from its parent instruction to its destination. Add `--live` to check the selected fields against a finalized RPC response.
 
@@ -17,6 +17,14 @@ The default fixture is one finalized mainnet transaction. Open examples/mainnet.
 Browser and CLI import src/engine.js. Input requires a Solana address and up to 100 rows of {sig, tx} with getTransaction jsonParsed results or {sig, status}. Optional assets contain mint, raw amount and decimals. An export includes raw data. Do not commit personal exports.
 
 See docs/Methodology.md and docs/Limitations.md. No identity inference, private execution or custody.
+## Exposure reports
+
+[Identity](https://plyra.fun/contact.html) · [Comparisons](https://plyra.fun/protocol.json) · [Economics](https://plyra.fun/economics.html) · [Cases](https://plyra.fun/cases.html)
+
+Run node cli/exposure.js examples/window.json or pass your own report JSON. Add --html for portable HTML. Keep exports private. Inspect browser/ for client modules and runtime/ for the gateway, edge and aggregate study logic. Full site production tooling and server configuration remain private.
+
+Run node benchmarks/protocol.js for three offline comparisons. The two RPC captures in examples/mainnet-beta.json and examples/publicnode.json use getTransaction with finalized commitment, jsonParsed and maxSupportedTransactionVersion 1 on 2026-12-29 at 14:30 UTC. The failed.json fixture records a failed transaction selected from 35 Jupiter program signatures.
+
 ## 1.2 additions
 
 Run node benchmarks/dataset.js for the frozen multi-account comparison. One observation per address, with shared transactions allowed. First five distinct successful fee payers from each of five program or mint feeds, then two low-history token accounts (1–10 signatures) and four additional controls with at least 100 signatures at lookup. Activity controls were added when low-history selection was sparse. Program mentions are not user classifications. Reference results only cover direct transfer endpoints. Owner metadata matches have no independent labels.

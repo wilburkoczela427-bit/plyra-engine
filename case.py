@@ -31,7 +31,7 @@ if __name__ == '__main__':
         if not url.startswith('https://'):
             sys.exit('HTTPS required')
         body = dict(jsonrpc='2.0', id=1, method='getTransaction', params=[sig,dict(
-            encoding='jsonParsed', commitment='finalized', maxSupportedTransactionVersion=0)])
+            encoding='jsonParsed', commitment='finalized', maxSupportedTransactionVersion=1)])
         request = urllib.request.Request(url,json.dumps(body).encode(),{'Content-Type':'application/json'})
         try:
             with urllib.request.urlopen(request,timeout=15) as r:

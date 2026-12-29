@@ -1,6 +1,10 @@
-# Study 01 · December 29, 2026
+# Study 02
 
-[Take part](https://plyra.fun/study.html) using only the fixed public transaction. No private exports. [Public submissions](https://github.com/wilburkoczela427-bit/plyra-engine/issues?q=is%3Aissue+%22Study+01%22). We do not count visitors or public addresses as participants.
+Use https://plyra.fun/study.html for a random public transaction, randomized tool order and two timed attempts. One point per exact match after trimming the destination suffix, quantity and parent index. Stops and timeouts count as zero. The server timer starts before the lookup opens. Prior knowledge or maintainer status excludes that pair. Only opted-in aggregate counters persist. Means include stops. Sessions expire in 12 minutes. No unique users, payment or adoption is inferred. The same-task crossover can produce learning effects. Answers are public. No anti-fraud guarantee.
+
+# Archived Study 01 · December 29, 2026
+
+Original protocol using only the fixed public transaction. No private exports. [Public submissions](https://github.com/wilburkoczela427-bit/plyra-engine/issues?q=is%3Aissue+%22Study+01%22). We do not count visitors or public addresses as participants.
 
 The first ten eligible paired submissions form the initial descriptive cohort. Include stopped attempts. One per GitHub account, earliest eligible submission only. Exclude maintainers, prior knowledge of the answer and submissions without affirmative consent from the primary analysis. Report exclusions by reason. A GitHub account is not proof of a unique person.
 

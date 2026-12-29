@@ -1,3 +1,7 @@
+# 1.5.0
+
+Exposure Report with inner-call indices, saved baselines and portable exports. Public client and runtime sources, comparison protocol, six cases, costs, contact record and Study 02. Corrected the benchmark environment label. The previous tag job exited at asset verification. A workflow-only change pinned the original tag and manifest and split verification steps. See https://plyra.fun/contact.html for both runs.
+
 # 1.4.0 · 2026-12-29
 
 Added a transfer role inspector, signed release verification and a paired public task protocol. The exposure algorithm is unchanged.
