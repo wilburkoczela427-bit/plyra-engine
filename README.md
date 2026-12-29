@@ -1,4 +1,4 @@
-# Plyra Engine 1.2.0
+# Plyra Engine 1.3.0-rc.1
 
 Read-only Solana account exposure analysis. Node 22, no dependencies. Run from this directory.
 
@@ -19,3 +19,7 @@ Run node benchmarks/dataset.js for the frozen multi-account comparison. One obse
 
 Import compare from src/diff.js to recompute two same-address exports. A new endpoint means present only in the second window. Asset comparison requires complete snapshots. Cost estimates assume equal request prices and a 30-day month.
 
+
+## Verify
+
+From the extracted root, run node reports.js to regenerate window, diff and owner inputs. python3 reference.py independently reconstructs transaction-local transfer labels from parsed RPC fields. No third-party ground truth. Run python3 verify.py for offline sorted JSON fingerprints or python3 verify.py --live for finalized mainnet comparison. Add --nine for the smaller window. Set SOLANA_RPC_URL to an HTTPS RPC of your choice. Network errors are unknown. No wallet or signatures required.

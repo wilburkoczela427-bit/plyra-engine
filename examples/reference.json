@@ -1,0 +1,506 @@
+[
+  {
+    "address": "DcxpYQNtMj8CkeksMkUejFw36atWWAXf3nzJRhJpCoXs",
+    "sig": "3UG19NAJhVsRBH62fbBnrnB3BFybNqUs5ZNrvbVySMQDNP67Ujy8qHiCRRFhs4iypiNVYMD6fETXAPAXNNFf6VLZ",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "6Wq3VM2TzeGo4g2UVh59n1zadEJwqzRTf6FVoRJXnzMF",
+    "sig": "43AfS4HMS8NqecJPJhkJRbLxwyUut2YdRgx6AQYZTBcjJGuY97eWVTXP35xQuzoGkpADn4Xc4saJJddfsA2GMvCb",
+    "expected": [
+      [
+        "6Wq3VM2TzeGo4g2UVh59n1zadEJwqzRTf6FVoRJXnzMF",
+        "DReDiDMYbZXCqmEwQBxAg3WvNoWFntQ3DFU1ZTDUVFLB",
+        "direct"
+      ],
+      [
+        "7QnMogHteC4geWkAMHYCZYG7S9XcCHLPrTNgCDZ1RsYa",
+        "6zGYCMSJQ5nq7JChJHnGkzmu8h1vnEUWRFr2FztHfwir",
+        "token owner metadata"
+      ],
+      [
+        "7QnMogHteC4geWkAMHYCZYG7S9XcCHLPrTNgCDZ1RsYa",
+        "HZ7GQDSoRfJx3tpyVCCGn4hSzhH9VdiyeZg3385zVUsv",
+        "token owner metadata"
+      ],
+      [
+        "7QnMogHteC4geWkAMHYCZYG7S9XcCHLPrTNgCDZ1RsYa",
+        "wzXNiTUNeSxKr4hhsJqiMPcUwfno1xKcjCCasutXq6s",
+        "token owner metadata"
+      ],
+      [
+        "wzXNiTUNeSxKr4hhsJqiMPcUwfno1xKcjCCasutXq6s",
+        "7QnMogHteC4geWkAMHYCZYG7S9XcCHLPrTNgCDZ1RsYa",
+        "token owner metadata"
+      ]
+    ],
+    "excluded": [
+      [
+        "DReDiDMYbZXCqmEwQBxAg3WvNoWFntQ3DFU1ZTDUVFLB",
+        "NKpx3gxy4zqytVYTfv3WMDg6P4SfMXUpkSoGKxWcjPd"
+      ],
+      [
+        "wzXNiTUNeSxKr4hhsJqiMPcUwfno1xKcjCCasutXq6s",
+        "6zGYCMSJQ5nq7JChJHnGkzmu8h1vnEUWRFr2FztHfwir"
+      ],
+      [
+        "wzXNiTUNeSxKr4hhsJqiMPcUwfno1xKcjCCasutXq6s",
+        "HZ7GQDSoRfJx3tpyVCCGn4hSzhH9VdiyeZg3385zVUsv"
+      ],
+      [
+        "NKpx3gxy4zqytVYTfv3WMDg6P4SfMXUpkSoGKxWcjPd",
+        "DReDiDMYbZXCqmEwQBxAg3WvNoWFntQ3DFU1ZTDUVFLB"
+      ]
+    ]
+  },
+  {
+    "address": "7w4sX5gPp2WaARtjtYWXv9tWpiFBWkKDcYHJvaTZq3wf",
+    "sig": "3JSGN7eHkgwQzgmuqNX5WaKwiBE7M1ZA13L22mrAfakYYxBtUEb9W6peH4ey8iErPfBZxyZMxnGkMvMKftmQngNN",
+    "expected": [
+      [
+        "2bbpFoWihSwedzE27M95sws58eEBAas7PBAgqdxeA9yY",
+        "AvyJE6iUYnV4SKhAZztPUWUHwxFJBbuLwqTSgBp6zLmM",
+        "token owner metadata"
+      ],
+      [
+        "Chu3q8VqQ5LfQ6g6NQx2uWujC22cNd8v7pU68C9QDLjH",
+        "FcxhspPgzHHTmzGtYAFdrumfLw8MRqY2yHHh6FmvWqCE",
+        "token owner metadata"
+      ]
+    ],
+    "excluded": [
+      [
+        "AvyJE6iUYnV4SKhAZztPUWUHwxFJBbuLwqTSgBp6zLmM",
+        "GAFuhgcd328SkkBYHpfadzmef9hTGAFRCi9QoCnsZQug"
+      ],
+      [
+        "J9aq19mQ6D2oSF2Z5UStZ84Z3qGTCXBanpbx35cSwW3x",
+        "AgvckS23UsV5gX7QEhY6NbFkL3Humji7vBRukQSBX4LA"
+      ]
+    ]
+  },
+  {
+    "address": "DKf4ivscTzVEv9LfRqafpEo3dVUg9G7JxAnAkgFTLT6Y",
+    "sig": "RDqgaVx999hEuAwBX9moydfwWRF7vEojvUFDW2xaJTcPiXKexpmvi21kXTJFrMRPfDpue4GkwSS34GsyNARrjK6",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "4Zy2xzUfEdbNwPVBdJQtrdHHw7Td1YySkqBq5ssjMVAW",
+    "sig": "47RgF4G2iash7HnuNKosEZ8T7q8ot9MGdfgJGrSrW8X3oGy12qQKsXGgEas2isxf6Ab8GYdnpaMpnuDu3N7a77vo",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "8JFV2rDqJ1BRJztUBHeVk1MWFr4tBeNcHqSfyvzYZxma",
+    "sig": "4A5VsostihvdZkug6NS4SKHjC9Dx2yPUP54s4AeioqTZdW11t8BhmiW6yzTShFBFMoKhbDwMCaSdUhsJuaxzAkiS",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "EeD7GkmRBSGWKuYS8yU5Ms6qGHa5JkwWdePc1qMigkzE",
+    "sig": "56vp3Gv21NmgZeie7j3uCUppm18fUhVQbKWy57o6v8CG7Koa8bZdYmtkdU62CRRKt49TVmP2MVVSGjy9Q91F21Ln",
+    "expected": [],
+    "excluded": [
+      [
+        "Fn72nGGXgubZ5iqstry7hh5rmWY3MSzc5ZHkZG99RyBt",
+        "2aaMBPE1Rv6gAwhCDu1crc53QdFuVJcpQsMmZXaZFyWW"
+      ],
+      [
+        "Fn72nGGXgubZ5iqstry7hh5rmWY3MSzc5ZHkZG99RyBt",
+        "Eq3xjHfxNGuGd4zMzdeJi7j65WEpRMdXn842JmguDcNJ"
+      ],
+      [
+        "Fn72nGGXgubZ5iqstry7hh5rmWY3MSzc5ZHkZG99RyBt",
+        "6wJQMCvw3tk6tMddVG52eCcF6A8F9EurMWBs7awRBcur"
+      ],
+      [
+        "Fn72nGGXgubZ5iqstry7hh5rmWY3MSzc5ZHkZG99RyBt",
+        "Ct9b9amvSgbTw3EQJeyCM24kDjCD75DFF3gv6GkrfQBy"
+      ]
+    ]
+  },
+  {
+    "address": "BYHoLyQd1SpmqubGmJYrgLnJcSpYDzYkYTzD411Hc4uX",
+    "sig": "z5Xpk5MrpQBQUzaCADCqAJyvnE2sL4rhT2M9suqAB6GndYJTLYpdKEpNEedTXNRem4z2deHpbtL5pSF1T5KKv3u",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "HdfP3wXLqX38DAWYQ8wnobxS67vjDG1bKZn5AgUCf5c1",
+    "sig": "3E11nuo97x2shY83GgvoajQwV4e1Hyy439B9UgBAYqMMaJWhM29DRKJdL8NasBjE5QHMvvj9e6ExynCxhXV652kr",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "GG5ATPW7bxGm5y4aGa2uWWZV1JvjETiM2Rabc2fT8Y7f",
+    "sig": "3U42xnvCtna4BZXZuzCWTmEitVzhPBKsc28PvgPSQ6i6wEohCzcfRHqwQ6BEjJukLWSDELjBdTutTkVUZUefwJ9h",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "32EbpDSjt3CCMpdr2dVHVwyJhb5ynHFYSiTa6j8Wax5e",
+    "sig": "VgiEsTLv1TEJUyfpYqN9d68DZ2S9XsdqNgRXCsXem2YmLEubGBz9kwio5uYra8nKxRgFdStJdm6GdoToY5gvMQ5",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "2qipiYkotTH35jw4UViQ4DkqdF8Ykq2eG3Cy81um4h2F",
+    "sig": "5QVb2qEEj6ahoAyQqdNCbgsr24it2qug2uPHW4JdZaYFTR7weCEEH3j7MyFk6Qzw2M15m81bNTqUK48kLP1Ru54d",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "Aet81p95mmuKjmMZPqDPmnupgU6RmQT3MmM4JojBEcst",
+    "sig": "uwKXY2cXv6euDRzgdsDUhbMmxz9YdSfAJfqaN72tN7fAY2PZNZFVtq7v2aCvVQM4jKzqD4g28Wad8RWS5yVHSkD",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "3EdcXCK39kWdpDUxGSYQr6X2HuzwotAd6Kb8LQrs1989",
+    "sig": "htA6LrgG6UvGGV4pPEhi5G4bsLDPwLqicTKMJJGmXi8zY9RWwDe2viFr8aNYyN9vBYeShzfA8YLiadha9z6HJaw",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "UsqqvkutBGnqbxsJ2JDV1aDjJYLWphzss2XJzsGZ95g",
+    "sig": "32BjV9dzY6YWN8RgLq8WcrVrWnoL5KwAMUjjyCVEaktAiREMVFQRdMR9gzJM2KcsgY23PN1mekcR5MKznxa4Ucfy",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+    "sig": "AiDiukvSSon3E6DoUuGS94VE7DwVSR7b5CGWjaQyjmJxXkr3zVLUFBvpjXVaQQMZMx71EngCr7yT3GeHKPr6YGp",
+    "expected": [
+      [
+        "52bijW6ECywvGR7tKMiT4Vj3cFiPGLFPXyeAM4s6FcmK",
+        "7xrjio4HMDaBCXCHdFoqBUvP3epvh7DKnECpmVBZ5ZW3",
+        "token owner metadata"
+      ],
+      [
+        "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+        "3KCKozbAaF75qEU33jtzozcJ29yJuaLJTy2jFdzUY8bT",
+        "direct"
+      ]
+    ],
+    "excluded": [
+      [
+        "2bzkRZNzAYn7DXBi7tTo6kszKH12UXCjZPAMtX4uhQfQ",
+        "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ"
+      ],
+      [
+        "2bzkRZNzAYn7DXBi7tTo6kszKH12UXCjZPAMtX4uhQfQ",
+        "9AEfois28Qq5SNBssywk96hhdC5qBMzyC7ngV5Riqayq"
+      ],
+      [
+        "9AEfois28Qq5SNBssywk96hhdC5qBMzyC7ngV5Riqayq",
+        "7KYKsGJ2ERGuV6sQ9Z88tjNdTVQXEpBfosE4JahLqkmX"
+      ],
+      [
+        "HjpQQpTUAxUKvxs5jnaLaw3Ex8n64fCRsVbHBUHGedDA",
+        "52bijW6ECywvGR7tKMiT4Vj3cFiPGLFPXyeAM4s6FcmK"
+      ]
+    ]
+  },
+  {
+    "address": "GaCmqzkvASp783oFM7SD3MS2ES5ZMzX2v1GRmNfzpV19",
+    "sig": "2jKwvDSEV7nE52JtAoVobW6yGLWwKMcNn9T5QJDKfkXU7f6GBsi6V7fph9vxmJPqYTwzWZhw8F7x2AxyZXm9pZSB",
+    "expected": [
+      [
+        "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
+        "EopEfv9mNzqggFtB3o6cqSvZ6zFTeX7xon8duZTUqNbj",
+        "token owner metadata"
+      ],
+      [
+        "CtvmgsSeTZHGyVyuo5ML6V1WV1jbc7ETSnDyUFuPUZiT",
+        "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+        "token owner metadata"
+      ],
+      [
+        "EopEfv9mNzqggFtB3o6cqSvZ6zFTeX7xon8duZTUqNbj",
+        "GT7oYZTfhpBvXCL1DgfHYvmX7sByhfgdrDGg6eVTMgjZ",
+        "token owner metadata"
+      ],
+      [
+        "EopEfv9mNzqggFtB3o6cqSvZ6zFTeX7xon8duZTUqNbj",
+        "H62CwUwgoBigsLy1GjWr4uXJCwAbdiKuEQUdL1LDRCBR",
+        "token owner metadata"
+      ],
+      [
+        "HuXoLb1ggqcwW6YXgQuvfmYTgcMNRuFD9wpsAKtgin5W",
+        "CtvmgsSeTZHGyVyuo5ML6V1WV1jbc7ETSnDyUFuPUZiT",
+        "token owner metadata"
+      ]
+    ],
+    "excluded": []
+  },
+  {
+    "address": "rS41epiyiax3e563SBafcQnJdwHTURpXYWHH1gzRhEG",
+    "sig": "3MFpE8G5bcHCwPYefepwnpEMiDmLKT6t48hnS4dsHjTnJd8m46UKVE3ukzgcHtSa2nUT1VW5QuggtEYJsMSxq8VY",
+    "expected": [
+      [
+        "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+        "3F72P7DKhYUZtTtz7WcgTcqcTe8trr2z8TBRw2mVXtnr",
+        "token owner metadata"
+      ],
+      [
+        "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+        "D6Y27PTyUDZJyF7qctfcoSFShpuJdr2LWhsitZivLmTE",
+        "token owner metadata"
+      ],
+      [
+        "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+        "DCfxgQJtqpqQuuS6c2B8DdH7CxMS56dMCLVkangEcRis",
+        "token owner metadata"
+      ],
+      [
+        "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+        "HuXoLb1ggqcwW6YXgQuvfmYTgcMNRuFD9wpsAKtgin5W",
+        "token owner metadata"
+      ],
+      [
+        "rS41epiyiax3e563SBafcQnJdwHTURpXYWHH1gzRhEG",
+        "9bnz4RShgq1hAnLnZbP8kbgBg1kEmcJBYQq3gQbmnSta",
+        "direct"
+      ]
+    ],
+    "excluded": [
+      [
+        "H62CwUwgoBigsLy1GjWr4uXJCwAbdiKuEQUdL1LDRCBR",
+        "2vNPD4Bvz64bQWN6VSYiDv3Rv22eaLk2vh1scwS6fQ1T"
+      ],
+      [
+        "ANxv6eEcH6dGayVF1k7tSkG7rA87iLiuehAHDrH3s6Q9",
+        "2vNPD4Bvz64bQWN6VSYiDv3Rv22eaLk2vh1scwS6fQ1T"
+      ],
+      [
+        "7QPqxJUQoTAoPtCJLHkp1L7hZa3NzNZMpi3iSjjc3J52",
+        "2vNPD4Bvz64bQWN6VSYiDv3Rv22eaLk2vh1scwS6fQ1T"
+      ]
+    ]
+  },
+  {
+    "address": "dGqUwL7czizG6fXco36NnrEDA9rY8V1wtp33HwTCVSD",
+    "sig": "4Jiho9CDyGTXobdgyfq5TKp4hZYbmoX5goWTGTvjinbXxfftBv945n4iMbkggy7EzN1HcnjgnwQH4fRVQW3vtfe6",
+    "expected": [
+      [
+        "5vuzKviGvHjMvkVTGUEYSmJmHfZvM7D5K9jswoszUfVs",
+        "FFu7dEDCqW1RqvLjcSfPfyhx2Hw1H3pUNibtLEKZ663i",
+        "token owner metadata"
+      ],
+      [
+        "ATRsNGv2nDw7hSMfkUTBoVUDsFDwN7po7KbecyiGWNB4",
+        "BetVYL1h9NBWc32ZQor5taX1f3V4cK78iKw4FpV3czx5",
+        "token owner metadata"
+      ],
+      [
+        "BetVYL1h9NBWc32ZQor5taX1f3V4cK78iKw4FpV3czx5",
+        "C4sNvErfg4jRGE8WWGtyY6MeAtNSY24CqGn48mFp4ZjA",
+        "token owner metadata"
+      ],
+      [
+        "FFu7dEDCqW1RqvLjcSfPfyhx2Hw1H3pUNibtLEKZ663i",
+        "2Y7HATmn9aJBcxCskE5V2U2epmjvkZmB51zTJBbhj4cU",
+        "token owner metadata"
+      ]
+    ],
+    "excluded": []
+  },
+  {
+    "address": "EA1gMfM9m2DDm1jmNYNpmDqhdXnDYQ9YnboroMggNQon",
+    "sig": "4JgNhy2V7Un7GjvT6V5SMiu7K7rctHed4Phpe4bj7bBpgVmrNY8ReRj8zaag3XBnVQQs66TAJzSyvmcBfQLvZ8Er",
+    "expected": [
+      [
+        "2Dz2odPprEjv7v8ut3XYpgeqVm7vtBjwfrQxDP3RbRCg",
+        "6PaWMhfU5U5fc88dHHyntxtYY2ucHPF3uamHehqSS5yv",
+        "token owner metadata"
+      ],
+      [
+        "6PaWMhfU5U5fc88dHHyntxtYY2ucHPF3uamHehqSS5yv",
+        "AwRYrwQ2DoxCGWwEqJpBv33siZ7sL8Xw52pYSEZYCscg",
+        "token owner metadata"
+      ],
+      [
+        "7zEPeGbvkFb7bq7ab3tgExi4aFxe9Ziki41UwfAAfAUN",
+        "HjwLQwmWDxPEHPH4jTVpDb174vPHcGVaB332qiG2FLva",
+        "token owner metadata"
+      ],
+      [
+        "9D9yNGkz2UbWXBeGePCTshyAdxP1y7cMhM1d15ffA3Qb",
+        "3KG1ghykkY4jg8R6q5qmqi98QUTKo314WN3h7VVJeU1V",
+        "token owner metadata"
+      ],
+      [
+        "9D9yNGkz2UbWXBeGePCTshyAdxP1y7cMhM1d15ffA3Qb",
+        "EhkNRQ7z3rZt3HKSR2yrDFkGQAbwaGJFXh8JNaMqb5NK",
+        "token owner metadata"
+      ],
+      [
+        "DXcM4a7GwdK3Epi9uNiPhAurn33igYR2FScyPjrxudf9",
+        "9D9yNGkz2UbWXBeGePCTshyAdxP1y7cMhM1d15ffA3Qb",
+        "token owner metadata"
+      ],
+      [
+        "DrsvgGUpg3Mghs98E7qFiBvynRnnvyLQPZtst3S26SQa",
+        "7zEPeGbvkFb7bq7ab3tgExi4aFxe9Ziki41UwfAAfAUN",
+        "token owner metadata"
+      ],
+      [
+        "EA1gMfM9m2DDm1jmNYNpmDqhdXnDYQ9YnboroMggNQon",
+        "astraubkDw81n4LuutzSQ8uzHCv4BhPVhfvTcYv8SKC",
+        "direct"
+      ]
+    ],
+    "excluded": [
+      [
+        "2rfMp34Rw3oeYfzTCW71QAvqXNJESqVk17npEma4asxW",
+        "9D9yNGkz2UbWXBeGePCTshyAdxP1y7cMhM1d15ffA3Qb"
+      ],
+      [
+        "9D9yNGkz2UbWXBeGePCTshyAdxP1y7cMhM1d15ffA3Qb",
+        "2rfMp34Rw3oeYfzTCW71QAvqXNJESqVk17npEma4asxW"
+      ]
+    ]
+  },
+  {
+    "address": "4UP4kFLoqU6ZnDrsPf63XHjTRwCxmhGn6pNV1hctw7iA",
+    "sig": "2sCGNWq2GbzZxZ5SatYSQPf8GzNQWPoPioteQ3EZ3H2yjaud38j9JMQJXWHqatu86eCisLBod9qmhz71RFitNJvC",
+    "expected": [
+      [
+        "4UP4kFLoqU6ZnDrsPf63XHjTRwCxmhGn6pNV1hctw7iA",
+        "4ACfpUFoaSD9bfPdeu6DBt89gB6ENTeHBXCAi87NhDEE",
+        "direct"
+      ],
+      [
+        "BmG1WtyvUJUu4UkMSK7eF1ggZVSPNYbu4QfmghovuuHQ",
+        "9WmWYXg43fTLS6GneMAU3x43evwzdFLcJgniqF6wY2vm",
+        "token owner metadata"
+      ],
+      [
+        "HZYG5m6wxPXqgHxX9PjnQfddP4PKJvcmyBSwvUNHvWYF",
+        "BMSnLT7uq8wd6bxaRfR81oCiZq9i8KuTdQmmFJFraYNu",
+        "token owner metadata"
+      ]
+    ],
+    "excluded": [
+      [
+        "GbuhV6svrRRV6fEFsBm3PixA6tdLanh4EUL5EsVTP5fc",
+        "DJjAJXs7qLnqCbL1gjRV9p9GkRz4hSVJZJmv2HVhd2Bd"
+      ],
+      [
+        "BmG1WtyvUJUu4UkMSK7eF1ggZVSPNYbu4QfmghovuuHQ",
+        "CASRL2zkwDnppxEFQ4LgdwgR9pdz5Q8R8nEMKVZ9QoLp"
+      ]
+    ]
+  },
+  {
+    "address": "2te1Lu7xVBRaoyi2GA3WfbFUomKNAwERJrhpdx15f6cR",
+    "sig": "5QVjWiS8AL5Hn6PiXdzd1SDFjdqZ7ezDHQZGW3XvGuNxT59btoS258ZPJx7V72ov3WZUH15hTwHaipJMu3eeQGLS",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "E3x1KGHoQWpyb6zR9RRJs1CPYrdHRgxcXbX81nySppJX",
+    "sig": "3VPBwabGQyNd4tP1bBtFpUxSxnMTb78WXwa6nWt84BxpRGiBDBbVCcWwxrdG4tH3f5mdrNHs7mTxSdVUWVnZ6MDX",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "26ZS1yGhhv8KjxUEFnYkHyyBjc4X8jZoiiKs8ACpwwT9",
+    "sig": "2A76RGXJVWGybXz5GFzLPfZ3kHEDYzPuEsoJeLF557Vp1JpTBmgPBTw2DbKkkyQctPvoXiEEg1iED3kr5XJ1DpZf",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "7hBJtd155gDcmmZxC3H3Kc2F571ewYNsAwqs3BPb8vRC",
+    "sig": "5XY4Knmr1L1XX5eegDK3DXM1k61T2vEcRHGYfKYuxS9barnrX7inqxnLUt5NwQ1AnQ4m1UkCARZW2RaSai9caxn4",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "3tcfMsDoeCcd7mdFgpTZnPWt5Nh5L42treXxsYkZsm9H",
+    "sig": "3ynNhJRkfrv19mc5bejpC5M2AEaoHPXPUKP4VtzMvPZegqsrB973g8EAQsrym91TGwAbcwjkQac79h2rrHGweiUc",
+    "expected": [
+      [
+        "3tcfMsDoeCcd7mdFgpTZnPWt5Nh5L42treXxsYkZsm9H",
+        "FJhrAQnLGt9hdShsECpWeWZayUwUL9k8v3ogPCPix3Xi",
+        "direct"
+      ]
+    ],
+    "excluded": [
+      [
+        "8BBrX5pJ5b9eAPQbNfUvUPTnupyWdtiq1QhLrQdyKZKL",
+        "CHV21194Pw21rGX6oUdi357RDw8UdtpeeFwWiNTxy5VC"
+      ]
+    ]
+  },
+  {
+    "address": "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+    "sig": "3MFpE8G5bcHCwPYefepwnpEMiDmLKT6t48hnS4dsHjTnJd8m46UKVE3ukzgcHtSa2nUT1VW5QuggtEYJsMSxq8VY",
+    "expected": [
+      [
+        "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+        "3F72P7DKhYUZtTtz7WcgTcqcTe8trr2z8TBRw2mVXtnr",
+        "direct"
+      ],
+      [
+        "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+        "D6Y27PTyUDZJyF7qctfcoSFShpuJdr2LWhsitZivLmTE",
+        "direct"
+      ],
+      [
+        "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+        "DCfxgQJtqpqQuuS6c2B8DdH7CxMS56dMCLVkangEcRis",
+        "direct"
+      ],
+      [
+        "cTgKJWon7Z8YJdtXZKm4r2pNJ4mXj7ZmsYPcfoFihTQ",
+        "HuXoLb1ggqcwW6YXgQuvfmYTgcMNRuFD9wpsAKtgin5W",
+        "direct"
+      ]
+    ],
+    "excluded": [
+      [
+        "rS41epiyiax3e563SBafcQnJdwHTURpXYWHH1gzRhEG",
+        "9bnz4RShgq1hAnLnZbP8kbgBg1kEmcJBYQq3gQbmnSta"
+      ],
+      [
+        "H62CwUwgoBigsLy1GjWr4uXJCwAbdiKuEQUdL1LDRCBR",
+        "2vNPD4Bvz64bQWN6VSYiDv3Rv22eaLk2vh1scwS6fQ1T"
+      ],
+      [
+        "ANxv6eEcH6dGayVF1k7tSkG7rA87iLiuehAHDrH3s6Q9",
+        "2vNPD4Bvz64bQWN6VSYiDv3Rv22eaLk2vh1scwS6fQ1T"
+      ],
+      [
+        "7QPqxJUQoTAoPtCJLHkp1L7hZa3NzNZMpi3iSjjc3J52",
+        "2vNPD4Bvz64bQWN6VSYiDv3Rv22eaLk2vh1scwS6fQ1T"
+      ]
+    ]
+  },
+  {
+    "address": "4XzoBNyfB9oUApsBjjJeZvUfiLKRMSXs9EHDKwPMtnv1",
+    "sig": "3UG19NAJhVsRBH62fbBnrnB3BFybNqUs5ZNrvbVySMQDNP67Ujy8qHiCRRFhs4iypiNVYMD6fETXAPAXNNFf6VLZ",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "62SNTCMfF9bAEEaTJ3TnQDx23oXDXQ4SXWxkvb1ZGdzN",
+    "sig": "3UG19NAJhVsRBH62fbBnrnB3BFybNqUs5ZNrvbVySMQDNP67Ujy8qHiCRRFhs4iypiNVYMD6fETXAPAXNNFf6VLZ",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "6dNU1r8P1bgSL5qF42dcKGVXZZs2U7QLw6ZzjQuAGEvp",
+    "sig": "3UG19NAJhVsRBH62fbBnrnB3BFybNqUs5ZNrvbVySMQDNP67Ujy8qHiCRRFhs4iypiNVYMD6fETXAPAXNNFf6VLZ",
+    "expected": [],
+    "excluded": []
+  },
+  {
+    "address": "A3EG8vo6anKXX8nJMoyAUDd3QKMsccpHzmpHc2cF2sta",
+    "sig": "3UG19NAJhVsRBH62fbBnrnB3BFybNqUs5ZNrvbVySMQDNP67Ujy8qHiCRRFhs4iypiNVYMD6fETXAPAXNNFf6VLZ",
+    "expected": [],
+    "excluded": []
+  }
+]
