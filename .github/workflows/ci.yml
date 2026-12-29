@@ -1,16 +1,21 @@
-name: Reproduce
-on: [push, pull_request]
+name: Offline verification
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  verify:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node --test
-      - run: node cli/report.js
+      - run: node cli/report.js examples/window.json
       - run: node benchmarks/compare.js
       - run: node benchmarks/dataset.js
+      - run: node reports.js
+      - run: python3 verify.py
+      - run: python3 reference.py > /tmp/reference.json && diff --strip-trailing-cr examples/reference.json /tmp/reference.json

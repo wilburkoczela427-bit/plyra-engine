@@ -1,3 +1,7 @@
+# 1.3.0 · Prepared for release
+
+Offline CI checks and release packaging. Pending publication.
+
 # 1.3.0-rc.1 · 2026-12-29
 
 Mainnet verifier, static report inputs and independent reference checks.

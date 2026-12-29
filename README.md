@@ -1,4 +1,4 @@
-# Plyra Engine 1.3.0-rc.1
+# Plyra Engine 1.3.0
 
 Read-only Solana account exposure analysis. Node 22, no dependencies. Run from this directory.
 
@@ -23,3 +23,9 @@ Import compare from src/diff.js to recompute two same-address exports. A new end
 ## Verify
 
 From the extracted root, run node reports.js to regenerate window, diff and owner inputs. python3 reference.py independently reconstructs transaction-local transfer labels from parsed RPC fields. No third-party ground truth. Run python3 verify.py for offline sorted JSON fingerprints or python3 verify.py --live for finalized mainnet comparison. Add --nine for the smaller window. Set SOLANA_RPC_URL to an HTTPS RPC of your choice. Network errors are unknown. No wallet or signatures required.
+
+## Scope and disclosure
+
+The repository contains the engine and frozen public fixtures. It does not ship the website or require a wallet. No transaction construction or signing is supported. Shared RPC metadata can be incomplete. See [limitations](docs/Limitations.md), [security](SECURITY.md), [license](LICENSE) and [changes](CHANGELOG.md). The package is private to prevent accidental npm publication.
+
+For contributions, include synthetic regression data only. Run all checks in .github/workflows/ci.yml before proposing a release.
