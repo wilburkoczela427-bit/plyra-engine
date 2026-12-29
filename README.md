@@ -1,4 +1,4 @@
-# Plyra Engine 1.5.0
+# Plyra Engine 1.5.1
 
 [Evidence index](https://plyra.fun/proof.html) · [Release verification](docs/Release.md) · [Take part in Study 02](docs/Fieldwork.md)
 

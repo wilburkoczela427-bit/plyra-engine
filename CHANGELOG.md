@@ -1,3 +1,7 @@
+# 1.5.1
+
+The 1.5.0 public check reported 18 pixels of horizontal overflow on four pages at 390 pixels. We restored 1.4.0, added explicit width constraints for the brand and research pages and now wait for styles and fonts before measuring. The original check did not distinguish a transient layout from a persistent one. The 1.5.0 tag remains for provenance.
+
 # 1.5.0
 
 Exposure Report with inner-call indices, saved baselines and portable exports. Public client and runtime sources, comparison protocol, six cases, costs, contact record and Study 02. Corrected the benchmark environment label. The previous tag job exited at asset verification. A workflow-only change pinned the original tag and manifest and split verification steps. See https://plyra.fun/contact.html for both runs.
