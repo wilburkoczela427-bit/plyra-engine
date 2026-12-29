@@ -13,9 +13,35 @@ jobs:
         with:
           node-version: 22
       - run: node --test
+      - run: python3 case.py
       - run: node cli/report.js examples/window.json
       - run: node benchmarks/compare.js
       - run: node benchmarks/dataset.js
       - run: node reports.js
       - run: python3 verify.py
       - run: python3 reference.py > /tmp/reference.json && diff --strip-trailing-cr examples/reference.json /tmp/reference.json
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v1.4.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate release files
+        run: |
+          git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" verify-tag v1.4.0
+          for f in plyra-engine-1-4-0.zip manifest.json manifest.json.sig; do
+            curl -fsS --retry 3 "https://plyra.fun/$f" -o "$f"
+          done
+          ssh-keygen -Y verify -f allowed_signers -I plyra-release -n plyra-manifest -s manifest.json.sig < manifest.json
+          test "$(jq -r .engineCommit manifest.json)" = "$(git rev-parse HEAD)"
+          test "$(unzip -z plyra-engine-1-4-0.zip | tail -1)" = "$(git rev-parse HEAD)"
+          echo "$(jq -r '.sha256["plyra-engine-1-4-0.zip"]' manifest.json)  plyra-engine-1-4-0.zip" | sha256sum -c -
+      - name: Publish verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.4.0 --verify-tag --title 'Plyra Engine 1.4.0' --notes-file docs/Release.md plyra-engine-1-4-0.zip manifest.json manifest.json.sig allowed_signers

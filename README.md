@@ -1,4 +1,8 @@
-# Plyra Engine 1.3.0
+# Plyra Engine 1.4.0
+
+[Evidence index](https://plyra.fun/proof.html) · [Release verification](docs/Release.md) · [Take part in Study 01](docs/Fieldwork.md)
+
+Run `python3 case.py` to trace a Token-2022 transfer from its parent instruction to its destination. Add `--live` to check the selected fields against a finalized RPC response.
 
 Read-only Solana account exposure analysis. Node 22, no dependencies. Run from this directory.
 

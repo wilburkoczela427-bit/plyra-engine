@@ -1,6 +1,10 @@
-# 1.3.0 · Prepared for release
+# 1.4.0 · 2026-12-29
 
-Offline CI checks and release packaging. Pending publication.
+Added a transfer role inspector, signed release verification and a paired public task protocol. The exposure algorithm is unchanged.
+
+# 1.3.0 · 2026-12-29
+
+Published the engine repository and offline CI checks. The original tag was unsigned.
 
 # 1.3.0-rc.1 · 2026-12-29
 
