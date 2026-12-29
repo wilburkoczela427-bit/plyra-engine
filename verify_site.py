@@ -1,6 +1,6 @@
 """Verify static files against the signed manifest. Use from a trusted checkout."""
 from pathlib import Path
-import urllib.request,hashlib,json,subprocess,tempfile,re
+import urllib.request,hashlib,json,subprocess,tempfile,re,sys
 def read(name):
     if not re.fullmatch(r'[a-zA-Z0-9_./-]+',name) or '..' in name or name.startswith('/'):
         raise ValueError(name)
@@ -16,6 +16,9 @@ with tempfile.TemporaryDirectory() as td:
     sig.write_bytes(read('manifest.json.sig'))
     subprocess.run(['ssh-keygen','-Y','verify','-f','allowed_signers','-I','plyra-release','-n','plyra-manifest','-s',str(sig)],input=manifest,check=True)
 m=json.loads(manifest)
+if len(sys.argv)>1:
+ if sha(Path(sys.argv[1]).read_bytes())!=m['sha256']['plyra-reproduction-kit-1.6.0.zip']:
+  raise ValueError('Rebuilt kit differs from the signed release')
 if m['engineCommit']!=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip():raise ValueError('Checkout mismatch')
 for name,h in m['sha256'].items():
     if h!=sha(read(name)):raise ValueError(name)

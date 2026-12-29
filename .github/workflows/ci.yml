@@ -41,13 +41,7 @@ jobs:
             git fetch --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$GITHUB_REF_NAME"
             git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" verify-tag FETCH_HEAD
             test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
-            python3 verify_site.py
-            python3 - <<'PY'
-            import hashlib,json,urllib.request
-            from pathlib import Path
-            m=json.load(urllib.request.urlopen('https://plyra.fun/manifest.json',timeout=15))
-            assert hashlib.sha256(Path('/tmp/kit.zip').read_bytes()).hexdigest()==m['sha256']['plyra-reproduction-kit-1.6.0.zip']
-            PY
+            python3 verify_site.py /tmp/kit.zip
           else
             echo 'Offline branch checks. Online comparison runs on the release tag.'
           fi
