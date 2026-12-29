@@ -1,4 +1,4 @@
-export const version='1.1.0'
+export const version='1.2.0'
 export function valid(s){
  if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s))return false
  let n=0n

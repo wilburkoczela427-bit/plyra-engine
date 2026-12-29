@@ -5,3 +5,6 @@ Account and token-owner evidence, separate instruction coverage, UTC distributio
 # 1.0.0
 
 Initial read-only analysis, evidence links, distinct peer counts, program calls, asset snapshot, CLI and fixed mainnet replay.
+## 1.2.0-rc.1 · 2026-12-29
+
+Exposure Diff, cost estimation and frozen multi-account evaluation.
