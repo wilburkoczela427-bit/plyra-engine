@@ -22,7 +22,7 @@ jobs:
       - run: python3 reference.py > /tmp/reference.json && diff --strip-trailing-cr examples/reference.json /tmp/reference.json
   release:
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/tags/v1.4.0'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && endsWith(github.event.head_commit.message, 'before publishing v1.4.0')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -31,15 +31,25 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Authenticate release files
+      - name: Verify the signed tag object from the public repository
         run: |
-          git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" verify-tag v1.4.0
+          git fetch --no-tags https://github.com/wilburkoczela427-bit/plyra-engine.git refs/tags/v1.4.0
+          test "$(git rev-parse FETCH_HEAD)" = 67e4a4d029f91bba6a7be3a3b2e682e386356d7a
+          git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" verify-tag FETCH_HEAD
+          git diff --exit-code FETCH_HEAD HEAD -- . ':!.github/workflows/ci.yml'
+      - name: Download and pin the production manifest
+        run: |
           for f in plyra-engine-1-4-0.zip manifest.json manifest.json.sig; do
-            curl -fsS --retry 3 "https://plyra.fun/$f" -o "$f"
+            curl -4fsS --max-time 25 --retry 3 "https://plyra.fun/$f" -o "$f"
           done
+          echo 'eacdb5bbc92e36b35670b9293ad6822c332cc2da34ac8b76f164c26b93dc26a5  manifest.json' | sha256sum -c -
+      - name: Verify the manifest signature
+        run: |
           ssh-keygen -Y verify -f allowed_signers -I plyra-release -n plyra-manifest -s manifest.json.sig < manifest.json
-          test "$(jq -r .engineCommit manifest.json)" = "$(git rev-parse HEAD)"
-          test "$(unzip -z plyra-engine-1-4-0.zip | tail -1)" = "$(git rev-parse HEAD)"
+      - name: Verify the archive digest and embedded commit
+        run: |
+          test "$(jq -r .engineCommit manifest.json)" = "$(git rev-parse 'v1.4.0^{commit}')"
+          python3 -c "import json,zipfile; assert zipfile.ZipFile('plyra-engine-1-4-0.zip').comment.decode()==json.load(open('manifest.json'))['engineCommit']"
           echo "$(jq -r '.sha256["plyra-engine-1-4-0.zip"]' manifest.json)  plyra-engine-1-4-0.zip" | sha256sum -c -
       - name: Publish verified files
         env:
