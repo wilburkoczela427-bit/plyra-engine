@@ -24,3 +24,5 @@ jobs:
           google-chrome --version
           chromedriver --version
           python3 layout16.py
+      - name: Replay signed ZIP in a clean directory and report RPC coverage
+        run: python3 livecheck.py
