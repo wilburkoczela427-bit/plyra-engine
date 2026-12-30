@@ -1,4 +1,25 @@
-# Plyra Engine 1.6.0
+# Plyra Scanner 1.8.0
+
+[Scanner](https://plyra.fun/scanner.html?case=window) · [Signed v1.8.0](https://github.com/wilburkoczela427-bit/plyra-engine/releases/tag/v1.8.0) · [Compare methods](https://plyra.fun/benchmark18.html) · [Developer kit](https://plyra.fun/developers.html)
+
+Before sharing a Solana address, inspect which transfer endpoints appear more than once. Try a [recorded window](https://plyra.fun/read-window.html) without connecting a wallet. A repeated endpoint could be a service. The scanner cannot establish who owns an address.
+
+From this checkout with Node 22, run these commands offline.
+
+~~~sh
+cd scanner
+node cli.js scan window.json > report.json
+node cli.js verify report.json
+node cli.js simulate window.json widen
+node cli.js bench window.json
+node tests.js
+~~~
+
+The nine supplied records show two recurring endpoints. A full scan of parsed instructions answers the same three benchmark questions. Timing excludes network calls and human review. [Schema](scanner/schema.json) · [SDK source](scanner/scanner.js) · [Verification](docs/Release.md)
+
+The website and SDK ship as v1.8.0. The embedded analysis engine and original replay kit remain pinned to v1.6.0. The edge now permits direct HTTPS requests on the scanner page as well as the verifier. Sending a live request reveals your address or signatures and IP to the selected provider. Reports can include full public records. Keep personal reports out of issues.
+
+## Plyra Engine 1.6.0
 
 [Official site](https://plyra.fun/) · [X](https://x.com/Plyrafun) · [Signed release](https://github.com/wilburkoczela427-bit/plyra-engine/releases/tag/v1.6.0) · [Tag checks](https://github.com/wilburkoczela427-bit/plyra-engine/actions?query=branch%3Av1.6.0)
 

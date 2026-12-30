@@ -1,3 +1,7 @@
+# 1.8.0
+
+Public address scanner, exposure reports, five local simulations, four recorded cases, offline report verification, JavaScript SDK and three comparison tasks. Includes the updated edge policy. Website 1.7 was a visual update without a separate engine release.
+
 # 1.6.0
 
 Standalone replay kit with a deterministic ZIP, negative controls, comparison of nested transfers and recurring peers, signed release guide and a public reproduction record format. Tag CI checks the served kit against a fresh copy. The 1.5.1 GitHub release was added retrospectively using its original signed tag and original artifacts.

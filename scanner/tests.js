@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {analyzeExposure,pack,verify,recheck,simulate,hash} from './scanner.js'
+import {benchmark} from './benchmark.js'
+const read=name=>JSON.parse(readFileSync(name+'.json'))
+const w=read('window'),r=analyzeExposure(w)
+assert.deepEqual(r.report.links.map(x=>x.count),[6,3])
+assert.equal(r.observed.recurring,2)
+assert.equal(r.observed.assets,null)
+assert.equal(simulate(w,'send').after.peers,3)
+assert.equal(simulate(w,'receive').after.recurring,2)
+assert.equal(simulate(w,'program').after.programs,r.observed.programs+1)
+assert.equal(simulate(w,'repeat',{peer:r.report.links[0].id}).after.recurring,2)
+const one={...w,rows:w.rows.slice(0,1)}
+assert.equal(simulate(one,'repeat',{peer:analyzeExposure(one).report.links[0].id}).after.recurring,1)
+assert.equal(simulate(w,'widen').before.peers,1)
+assert.throws(()=>simulate(w,'widen',{n:10}))
+assert.throws(()=>simulate(w,'repeat',{peer:'x'}))
+assert.throws(()=>analyzeExposure({...w,address:'bad'}))
+assert.throws(()=>analyzeExposure({...w,rows:Array(101).fill(w.rows[0])}))
+const sparse={...w,rows:[w.rows[0],w.rows[0],{sig:w.rows[1].sig,status:'rate limited'}]}
+assert.equal(analyzeExposure(sparse).missing.length,2)
+assert.equal(analyzeExposure(sparse).observed.recurring,0)
+assert.equal(analyzeExposure({...w,rows:[]}).observed.total,0)
+const packed=await pack(sparse,'local')
+assert.equal((await verify(JSON.parse(JSON.stringify(packed)))).observed.parsed,1)
+await assert.rejects(verify({...packed,observed:{}}))
+await assert.rejects(verify({...packed,input:w}))
+assert.equal(await hash({a:1,b:2}),await hash({b:2,a:1}))
+assert.equal((await recheck(one,async()=>one.rows[0].tx))[0].result,'match')
+assert.equal((await recheck(one,async()=>({})))[0].result,'different')
+assert.equal((await recheck(one,async()=>null))[0].result,'unavailable')
+assert.equal((await recheck(one,async()=>{throw Error('429')}))[0].result,'rate limited')
+assert.deepEqual(benchmark(w,read('tasks')).results.map(r=>r.checks.filter(Boolean).length),[0,3,3])
+console.log('Scanner, scenarios, tamper rejection, RPC outcomes and benchmark OK')

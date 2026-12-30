@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plyra Exposure bundle",
+  "type": "object",
+  "required": [
+    "format",
+    "sdk",
+    "engine",
+    "commit",
+    "rules",
+    "created",
+    "source",
+    "input",
+    "inputSHA256",
+    "sha256",
+    "observed",
+    "inferred",
+    "unknown",
+    "missing",
+    "report"
+  ],
+  "properties": {
+    "format": {
+      "const": "plyra-exposure/1"
+    },
+    "sdk": {
+      "const": "1.8.0"
+    },
+    "engine": {
+      "const": "1.6.0"
+    },
+    "commit": {
+      "const": "6a177a868a957d1f94dd7060c36cb21d9eca2958"
+    },
+    "source": {
+      "type": "string"
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rules": {
+      "const": {
+        "network": "mainnet-beta",
+        "format": "jsonParsed",
+        "commitment": "finalized",
+        "maxSupportedTransactionVersion": 1,
+        "recurrence": 2,
+        "limit": 100,
+        "peer": "endpoint per distinct successful signature; direct or unambiguous token owner",
+        "scope": "system/SPL explicit transfers including inner calls"
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "address",
+        "rows"
+      ],
+      "properties": {
+        "address": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "required": [
+              "sig"
+            ],
+            "properties": {
+              "sig": {
+                "type": "string",
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]{64,88}$"
+              },
+              "tx": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "inputSHA256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inferred": {
+      "type": "array"
+    },
+    "unknown": {
+      "type": "array"
+    },
+    "missing": {
+      "type": "array"
+    },
+    "observed": {
+      "type": "object"
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "address",
+        "links",
+        "evidence",
+        "metrics",
+        "parsed",
+        "total"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

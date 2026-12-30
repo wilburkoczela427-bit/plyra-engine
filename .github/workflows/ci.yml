@@ -2,7 +2,7 @@ name: Public release verification
 on:
   push:
     branches: [main]
-    tags: ['v1.6.*']
+    tags: ['v1.8.*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
           export PATH="$RUNNER_TOOL_CACHE/node/$(ls "$RUNNER_TOOL_CACHE/node" | grep '^22\.' | sort -V | tail -1)/x64/bin:$PATH"
           test "$(node -p 'process.versions.node.split(".")[0]')" = 22
           node --test
+          (cd scanner && node tests.js && node cli.js scan window.json > /tmp/plyra.json && node cli.js verify /tmp/plyra.json)
           node benchmarks/protocol.js > /tmp/protocol.json
           node cli/report.js examples/window.json >/dev/null
           node cli/exposure.js examples/window.json --html > /tmp/report.html
@@ -33,7 +34,7 @@ jobs:
           python3 verify.py > /tmp/verification.json
           python3 case.py
           node benchmarks/tasks.js > /tmp/tasks.json
-          python3 kit.py "$GITHUB_SHA" /tmp/kit.zip
+          python3 kit.py 6a177a868a957d1f94dd7060c36cb21d9eca2958 /tmp/kit.zip
           python3 runtime/gateway_test.py
       - name: Verify public release on signed tag pushes
         run: |

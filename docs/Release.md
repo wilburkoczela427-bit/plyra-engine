@@ -1,4 +1,25 @@
-# Plyra Engine 1.6.0
+# Scanner and website 1.8.0
+
+Use a clean v1.8.0 checkout and independently confirm the release fingerprint below. The signed manifest binds releaseCommit to this tag and engineCommit to the original v1.6.0 code. The health endpoint reports the underlying runtime family. The scanner directory contains the contents of the SDK archive. Node 22 and Python 3.10+ are sufficient for offline checks.
+
+~~~sh
+set -e
+git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" verify-tag v1.8.0
+git checkout --detach v1.8.0
+(cd scanner && node tests.js)
+python3 verify_site.py
+~~~
+
+The last command reads the current signed website and checks the checkout, public assets, SDK archive entries and runtime digests. It is expected to fail once the website moves to another release. For archived checks, use the files from the v1.8.0 release.
+
+~~~sh
+set -e
+ssh-keygen -Y verify -f allowed_signers -I plyra-release -n plyra-manifest -s manifest.json.sig < manifest.json
+test "$(jq -r .releaseCommit manifest.json)" = "$(git rev-parse 'v1.8.0^{commit}')"
+echo "$(jq -r '.sha256["plyra-scanner-1.8.0.zip"]' manifest.json)  plyra-scanner-1.8.0.zip" | sha256sum -c -
+~~~
+
+## Plyra Engine 1.6.0
 
 Inspect one transfer with `python3 case.py`. Read [the case study](https://plyra.fun/case.html) or [take part in the paired task](https://plyra.fun/study.html) before reading the solution.
 

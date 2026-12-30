@@ -36,7 +36,7 @@ async function handler(req,res){
  res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()')
  res.setHeader('Referrer-Policy','no-referrer')
  res.setHeader('Cache-Control','no-store')
- res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; connect-src 'self'"+(path==='/verify.html'?' https:':''))
+ res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; connect-src 'self'"+(['/verify.html','/scanner.html'].includes(path)?' https:':''))
  if(tls)res.setHeader('Strict-Transport-Security','max-age=86400')
  if(![origin.host,...(bind==='127.0.0.1'?['localhost:'+req.socket.localPort,'127.0.0.1:'+req.socket.localPort]:[])].includes(req.headers.host))return send(400)
  if(path==='/healthz')return send(200,JSON.stringify({version:'1.6.0',ok:true}))
